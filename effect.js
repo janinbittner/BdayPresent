@@ -171,30 +171,19 @@ $('document').ready(function(){
 		});
 		
 		var i;
+function msgLoop(i) {
+    $(".message p").eq(i).fadeIn('slow').delay(1000).promise().done(function() {
+        i++;
 
-		function msgLoop (i) {
-			$("p:nth-child("+i+")").fadeOut('slow').delay(800).promise().done(function(){
-			i=i+1;
-			$("p:nth-child("+i+")").fadeIn('slow').delay(1000);
-			if(i==50){
-				$("p:nth-child(49)").fadeOut('slow').promise().done(function () {
-					$('.cake').fadeIn('fast');
-				});
-				
-			}
-			else{
-				msgLoop(i);
-			}			
+        if (i < $(".message p").length) {
+            msgLoop(i);
+        } else {
+            $('.cake').fadeIn('fast');
+        }
+    });
+}
 
-		});
-			// body...
-		}
-		
-		msgLoop(0);
-		
-	});
-});
-
+msgLoop(0);
 
 
 
