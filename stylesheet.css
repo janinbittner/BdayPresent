@@ -1308,3 +1308,24 @@ audio {
     		-webkit-transform: scale(0.9);
     	}
     }*/
+
+@media only screen and (max-width: 600px) {
+    .balloons {
+        width: 50px;
+        height: 92px;
+        background-size: 50px 92px;
+    }
+
+    .balloons h2 {
+        font-size: 25px;
+    }
+
+    .balloon-border {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+}
